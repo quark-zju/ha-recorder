@@ -27,9 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     dump = subparsers.add_parser("dump", help="Dump one local day file in text form")
     dump.add_argument("entity_id", help="Entity id to inspect")
-    dump.add_argument("--date", help="Local day in YYYY-MM-DD format")
-    dump.add_argument("--from", dest="from_time", help="Local start time in HH:MM[:SS] format")
-    dump.add_argument("--to", dest="to_time", help="Local end time in HH:MM[:SS] format")
+    dump.add_argument("--date", help="Date selector: YYYY-MM-DD, X to Y, before X, or after Y")
     dump.add_argument(
         "--config",
         type=Path,
@@ -52,7 +50,7 @@ def main() -> int:
         return 0
 
     if args.command == "dump":
-        print(run_dump(args.config, args.entity_id, args.date, args.from_time, args.to_time))
+        print(run_dump(args.config, args.entity_id, args.date))
         return 0
 
     parser.error(f"Unsupported command: {args.command}")
