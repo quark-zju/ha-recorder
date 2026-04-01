@@ -40,22 +40,25 @@ Supported kinds:
 
 Non-numeric values for `uint` sensors are skipped with a warning.
 
+If `--config` is omitted, the tool uses `config.toml` from the repository root, resolved relative to the package's script location.
+
 ## Usage
 
 ```bash
-python -m ha_recorder fetch /path/to/config.toml
+python -m ha_recorder fetch
+python -m ha_recorder fetch --config /path/to/config.toml
 ```
 
 Verbose logging:
 
 ```bash
-python -m ha_recorder --verbose fetch /path/to/config.toml
+python -m ha_recorder --verbose fetch --config /path/to/config.toml
 ```
 
 Example `cron` entry:
 
 ```cron
-0 */6 * * * /usr/bin/python3 -m ha_recorder fetch /path/to/config.toml
+0 */6 * * * cd ~/src/ha-recorder && /usr/bin/python3 -m ha_recorder fetch
 ```
 
 ## Storage Layout
