@@ -7,13 +7,22 @@ from .sync import run_fetch
 from .util import configure_logging
 
 
+def default_config_path() -> Path:
+    return Path(__file__).resolve().parent.parent / "config.toml"
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ha_recorder")
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     fetch = subparsers.add_parser("fetch", help="Fetch incremental history from Home Assistant")
-    fetch.add_argument("config", type=Path, help="Path to config TOML file")
+    fetch.add_argument(
+        "--config",
+        type=Path,
+        default=default_config_path(),
+        help="Path to config TOML file",
+    )
     return parser
 
 
