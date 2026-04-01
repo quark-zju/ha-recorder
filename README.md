@@ -61,7 +61,10 @@ Dump a local day file:
 
 ```bash
 python -m ha_recorder dump binary_sensor.door --date 2026-03-31
+python -m ha_recorder dump binary_sensor.door --date 2026-03-31 --from 08:00 --to 12:00
 ```
+
+`--from` and `--to` filter within the selected local day using `HH:MM` or `HH:MM:SS`.
 
 Example `cron` entry:
 
