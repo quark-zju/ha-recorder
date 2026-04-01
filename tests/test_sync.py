@@ -4,6 +4,7 @@ import unittest
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from ha_recorder.state_codec import decode_state
 from ha_recorder.sync import _encode_state, _rows_to_events
 from ha_recorder.types import SensorConfig
 
@@ -20,6 +21,10 @@ class SyncTests(unittest.TestCase):
         sensor = SensorConfig(entity_id="sensor.power", kind="uint")
         self.assertEqual(16, _encode_state(sensor, "13.6"))
         self.assertEqual(17, _encode_state(sensor, "14.5"))
+
+    def test_decode_state(self) -> None:
+        self.assertEqual("off", decode_state("bool", 2))
+        self.assertEqual("15", decode_state("uint", 17))
 
     def test_row_conversion(self) -> None:
         sensor = SensorConfig(entity_id="binary_sensor.door", kind="bool")

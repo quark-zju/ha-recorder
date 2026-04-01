@@ -11,6 +11,12 @@ class CliTests(unittest.TestCase):
         args = parser.parse_args(["fetch"])
         self.assertEqual(default_config_path(), args.config)
 
+    def test_dump_arguments(self) -> None:
+        parser = build_parser()
+        args = parser.parse_args(["dump", "binary_sensor.door", "--date", "2026-03-31"])
+        self.assertEqual("binary_sensor.door", args.entity_id)
+        self.assertEqual("2026-03-31", args.date)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,8 @@ Home Assistant sensor history archiver for long-term local storage.
 
 `ha_recorder fetch` downloads incremental history for configured sensors from Home Assistant and stores it under `ha-data/` in compact per-day binary files.
 
+`ha_recorder dump` reads one local day file and prints decoded timestamps and values.
+
 It is intended to run from `cron`. As long as the job runs more frequently than Home Assistant's history purge window, old data can be archived before HA removes it.
 
 ## Requirements
@@ -53,6 +55,12 @@ Verbose logging:
 
 ```bash
 python -m ha_recorder --verbose fetch --config /path/to/config.toml
+```
+
+Dump a local day file:
+
+```bash
+python -m ha_recorder dump binary_sensor.door --date 2026-03-31
 ```
 
 Example `cron` entry:

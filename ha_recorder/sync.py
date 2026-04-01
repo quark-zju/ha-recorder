@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -9,6 +8,7 @@ from zoneinfo import ZoneInfo
 from .config import load_config
 from .ha_client import HomeAssistantClient
 from .history import find_last_event, merge_events, read_day_file, split_events_by_day, write_day_file
+from .state_codec import encode_state
 from .types import AppConfig, HistoryEvent, SensorConfig
 from .util import LOGGER, day_start_local, escaped_entity_id, first_fetch_start
 
@@ -93,27 +93,4 @@ def _parse_datetime(value: str) -> datetime:
 
 
 def _encode_state(sensor: SensorConfig, state: str) -> int | None:
-    lowered = state.lower()
-    if lowered == "unknown":
-        return 0
-    if lowered == "unavailable":
-        return 1
-
-    if sensor.kind == "bool":
-        if lowered == "off":
-            return 2
-        if lowered == "on":
-            return 3
-        return None
-
-    if sensor.kind == "uint":
-        try:
-            numeric = Decimal(state)
-        except InvalidOperation:
-            return None
-        rounded = int(numeric.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-        if rounded < 0:
-            return None
-        return rounded + 2
-
-    raise ValueError(f"Unsupported sensor kind: {sensor.kind}")
+    return encode_state(sensor.kind, state)
