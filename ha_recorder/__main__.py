@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from .sync import run_fetch
+from .util import configure_logging
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ha_recorder")
+    parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    fetch = subparsers.add_parser("fetch", help="Fetch incremental history from Home Assistant")
+    fetch.add_argument("config", type=Path, help="Path to config TOML file")
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    args = parser.parse_args()
+    configure_logging(args.verbose)
+
+    if args.command == "fetch":
+        results = run_fetch(args.config)
+        total_events = sum(item.fetched for item in results)
+        total_days = sum(item.written_days for item in results)
+        print(f"Fetched {total_events} events across {len(results)} sensors; wrote {total_days} day files")
+        return 0
+
+    parser.error(f"Unsupported command: {args.command}")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

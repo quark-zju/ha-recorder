@@ -1,0 +1,6 @@
+/__pycache__/
+*.pyc
+.venv/
+ha-data/
+config.toml
+*.local.toml
